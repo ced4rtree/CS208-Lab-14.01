@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --dark-green: #10291D;
+    --saffron: #F7C64A;
+    --seasalt: #F7F7F7;
+    /* The branding guide lists this color as F7C64A, but that's the same as
+     * saffron. Using a color picker shows this is the true value of the color
+     * in that pdf */
+    --cool-gray: #7E7F9A;
+
+    --transition-duration: 0.25s;
+}
+
+* {
+    font-family: 'Montserrat', arial;
+}
+
+body {
+    margin: 0px;
+    background-color: var(--dark-green);
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+}
+
+nav > a {
+    flex: 1 1 auto;
+    font-size: 2em;
+    color: black;
+    text-decoration: none;
+    background-color: var(--seasalt);
+    text-align: center;
+    padding: 20px;
+    transition: var(--transition-duration);
+}
+
+nav > a:hover {
+    transition: var(--transition-duration);
+    color: var(--saffron);
+}
