@@ -21,6 +21,13 @@ body {
     background-color: var(--dark-green);
 }
 
+#logo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 33vh;
+}
+
 nav {
     display: flex;
     justify-content: space-around;
@@ -33,7 +40,7 @@ nav > a {
     text-decoration: none;
     background-color: var(--seasalt);
     text-align: center;
-    padding: 20px;
+    padding: 10px;
     transition: var(--transition-duration);
 }
 
