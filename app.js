@@ -2,10 +2,6 @@ const express = require('express');
 const path = require('path');
 const { dbMiddleware} = require('./bin/db');
 
-function createError(errNum) {
-    return new Error("Failed to process webpage: Error " + errNum);
-}
-
 const indexRouter = require('./routes/index');
 //add more handlers here
 
@@ -25,7 +21,7 @@ app.use('/', indexRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
-  next(createError(404));
+    next(new Error("Error 404: Could not find " + req.url));
 });
 
 // error handler
