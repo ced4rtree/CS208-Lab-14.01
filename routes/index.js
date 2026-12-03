@@ -9,6 +9,11 @@ router.get('/', function(req, res, next) {
 /* GET menu page */
 router.get('/menu', function(req, res, next) {
     res.render('menu');
+});
+
+/* GET about page */
+router.get('/about', function(req, res, next) {
+    res.render('about');
 })
 
 module.exports = router;
