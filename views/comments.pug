@@ -26,11 +26,11 @@ block content
     }
 
   h1 Leave A Comment
-  form(method='POST' action='post-comment')
+  form
     label(for='name') Your Name (optional)
     input(type='text' id='name' name='name' placeholder='John Doe')
 
     label(for='message') Your Message
     textarea(name='message' id='message' placeholder='I like donuts' required)
 
-    button(type='submit') Submit
+    button(type='submit' id='submit-btn') Submit
