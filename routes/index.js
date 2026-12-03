@@ -16,4 +16,9 @@ router.get('/about', function(req, res, next) {
     res.render('about');
 })
 
+/* GET comments page */
+router.get('/comments', function(req, res, next) {
+    res.render('comments');
+})
+
 module.exports = router;
