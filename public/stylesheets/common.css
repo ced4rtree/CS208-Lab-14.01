@@ -60,6 +60,7 @@ main {
 
 main > * {
     margin: 30px;
+    color: var(--seasalt);
 }
 
 main p {
@@ -98,4 +99,12 @@ main > img {
 
 #shop-photo {
     float: right;
+}
+
+/* MENU SPECIFIC CUSTOMIZATIONS */
+object {
+    width: 80%;
+}
+h2 {
+    
 }

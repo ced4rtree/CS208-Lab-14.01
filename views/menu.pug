@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  style.
+    main {
+      display: flex;
+      flex-direction: column;
+    }
+    main > * {
+      margin: 50px auto;
+    }
+    object {
+      width: 80%;
+      aspect-ratio: 4 / 3;
+    }
+    hr {
+      margin: 0px;
+      color: var(--cool-gray);
+    }
+  h2 Downtown Donuts Menu
+  hr
+  
+  //- https://www.geeksforgeeks.org/html/how-to-embed-pdf-file-using-html/
+  object(data="media/menu.pdf")
