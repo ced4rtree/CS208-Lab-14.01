@@ -19,6 +19,7 @@
 
 body {
     background-color: var(--dark-green);
+    margin: 0;
 }
 
 /* HEADER */
@@ -49,4 +50,52 @@ nav > a {
 nav > a:hover {
     transition: var(--transition-duration);
     color: var(--saffron);
+}
+
+/* MAIN */
+main {
+    margin: auto;
+    max-width: 80%;
+}
+
+main > * {
+    margin: 30px;
+}
+
+main p {
+    font-size: 1.2em;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--seasalt);
+    color: black;
+    padding: 1px 0px;
+    margin: 0px;
+
+    width: 100%;
+}
+
+footer > div {
+    text-align: center;
+}
+
+footer > p {
+    text-align: right;
+    margin-right: 20px;
+}
+
+/* INDEX SPECIFIC CUSTOMIZATIONS */
+main > img {
+    width: 20%;
+}
+
+#spinning-donut {
+    float: left;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+#shop-photo {
+    float: right;
 }
