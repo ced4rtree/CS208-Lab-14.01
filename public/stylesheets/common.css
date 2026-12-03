@@ -1,3 +1,4 @@
+@import url('footer.css');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 :root {
@@ -17,10 +18,10 @@
 }
 
 body {
-    margin: 0px;
     background-color: var(--dark-green);
 }
 
+/* HEADER */
 #logo {
     display: block;
     margin-left: auto;
@@ -28,6 +29,7 @@ body {
     height: 33vh;
 }
 
+/* NAVIGATION */
 nav {
     display: flex;
     justify-content: space-around;

@@ -4,10 +4,20 @@ html
     title Downtown Donuts
     link(rel="stylesheet", href="stylesheets/common.css")
   body
-    img(id="logo" src="images/logo-dark.png" alt="Downtown Donuts Logo")
+    header
+      img(id="logo" src="images/logo-dark.png" alt="Downtown Donuts Logo")
     nav
       a(href="/") Home
       a(href="/menu") Menu
       a(href="/about") About Us
       a(href="/comments") Comment
-    block content
+    main
+      block content
+    footer
+      div
+        p: b Downtown Donuts
+        p 1234 S Donut Ln
+        p Down Town, FL 12345
+        p +1 (123) 456-7890
+      hr
+      p &copy; Downtown Donuts 2026
