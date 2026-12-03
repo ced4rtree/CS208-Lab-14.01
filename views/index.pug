@@ -1,7 +1,22 @@
 extends layout
 
 block content
+  style.
+    main > img {
+        width: 20%;
+    }
+
+    #spinning-donut {
+        float: left;
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    #shop-photo {
+        float: right;
+    }
   script(src="javascripts/donut.js")
+
   img(src="media/donut.png" alt="Spinning picture of a donut" id="spinning-donut")
   p
     | Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
@@ -25,7 +40,7 @@ block content
     | congue maximus est ac accumsan. Nulla pulvinar ultrices viverra. Nam
     | eros quam, dignissim nec nisi in, vulputate lacinia enim.
 
-  p 
+  p
     | Donec tempor blandit turpis, sit amet interdum quam efficitur et. Ut euismod
     | tortor vitae est dapibus sagittis. Interdum et malesuada fames ac ante
     | ipsum primis in faucibus. Donec magna dolor, tempus at tempor sed,
@@ -37,7 +52,7 @@ block content
 
   img(src="media/placeholder.png" alt="Picture of Downtown Donuts" id="shop-photo")
 
-  p 
+  p
     | Quisque a sodales ipsum. Vestibulum at feugiat nisi. Aliquam quis urna ac
     | justo vestibulum suscipit. Suspendisse turpis leo, volutpat a dictum vel,
     | convallis eu neque. Nulla est mauris, pretium ac odio pretium, fermentum

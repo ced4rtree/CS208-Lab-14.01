@@ -85,18 +85,3 @@ footer > p {
     text-align: right;
     margin-right: 20px;
 }
-
-/* INDEX SPECIFIC CUSTOMIZATIONS */
-main > img {
-    width: 20%;
-}
-
-#spinning-donut {
-    float: left;
-    margin-top: 0px;
-    margin-bottom: 0px;
-}
-
-#shop-photo {
-    float: right;
-}
