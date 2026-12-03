@@ -89,3 +89,17 @@ footer > p {
     text-align: right;
     margin-right: 20px;
 }
+
+/* ERROR SECTION */
+#error-wrapper {
+    background-color: #D34E50;
+    border: 1px solid #E03538;
+    padding: 0px 20px;
+    width: fit-content;
+    margin: auto;
+    margin-top: 20px;
+}
+
+#error-wrapper > p {
+    color: black;
+}
