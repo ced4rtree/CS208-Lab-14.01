@@ -16,8 +16,22 @@ block content
     hr {
       margin: 0px;
       color: var(--cool-gray);
+    #delivery-wrapper {
+      display: flex;
+      justify-content: space-between;
+      width: 70%;
+    }
+    #delivery-wrapper > a {
+      color: var(--saffron);
     }
   h1 Downtown Donuts Menu
+
+  p See Downtown Donuts on your favorite food delivery app!
+  div(id="delivery-wrapper")
+    a(href="https://doordash.com/") Doordash
+    a(href="https://ubereats.com/") Uber Eats
+    a(href="https://postmates.com/") Postmates
+
   hr
   
   //- https://www.geeksforgeeks.org/html/how-to-embed-pdf-file-using-html/
