@@ -2,6 +2,9 @@ const express = require('express');
 const path = require('path');
 const { dbMiddleware} = require('./bin/db');
 
+function createError(errNum) {
+    return new Error("Failed to process webpage: Error " + errNum);
+}
 
 const indexRouter = require('./routes/index');
 //add more handlers here
