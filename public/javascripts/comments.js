@@ -100,18 +100,43 @@ async function fetchComments(startingIndex, numberOfFetches) {
 
         res = await res.json();
 
-        createCommentElement(res.name, res.comment);
+        createCommentElement(res.name, res.comment, res.timestamp);
         numberOfComments++;
     }
 
     return { numberOfComments: numberOfComments, outOfComments: outOfComments };
 }
 
-function createCommentElement(name, comment) {
+const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+];
+
+function createCommentElement(name, comment, timestamp) {
+    const date = new Date(timestamp);
+    const minutes = date.getMinutes() < 10 ? `0${date.getMinutes()}` : `${date.getMinutes()}`;
+    const ampm = date.getHours() > 12 ? 'AM' : 'PM';
+    let formattedDate = `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()} ${date.getHours() % 12}:${minutes}${ampm}`
+
     const body = document.querySelector("#content-wrapper");
     const commentElement = document.createElement("div");
     commentElement.classList.add("comment");
-    commentElement.innerHTML = `<p><b>${name}</b></p> <p>${comment}</p>`;
+    commentElement.innerHTML = `<p><span><b>${name}</b></span> <span>${formattedDate}</span></p> <p>${comment}</p>`;
+
+    const commentHeaderElement = commentElement.querySelector("p");
+    commentHeaderElement.style.display = "flex";
+    commentHeaderElement.style.justifyContent = "space-around";
+    commentHeaderElement.firstElementChild.style.marginRight = '20px';
 
     body.appendChild(commentElement);
 }

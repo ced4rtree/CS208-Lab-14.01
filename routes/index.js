@@ -47,7 +47,7 @@ router.post('/fetch-comment', function(req, res, next) {
     let { index } = req.body;
     try {
         index = parseInt(index);
-        req.db.query('SELECT name, comment FROM comments ORDER BY timestamp DESC LIMIT 1 OFFSET ?;', [index], (err, results) => {
+        req.db.query('SELECT name, comment, timestamp FROM comments ORDER BY timestamp DESC LIMIT 1 OFFSET ?;', [index], (err, results) => {
             if (err) {
                 return res.status(500).send(err);
             }
