@@ -149,7 +149,7 @@ function createCommentElement(name, comment, timestamp) {
     const body = document.querySelector("#content-wrapper");
     const commentElement = document.createElement("div");
     commentElement.classList.add("comment");
-    commentElement.innerHTML = `<p><span><b>${name}</b></span> <span>${formattedDate}</span></p> <p>${comment}</p>`;
+    commentElement.innerHTML = `<p><b>${name}</b></p> <p>${formattedDate}</span></p> <hr> <p>${comment}</p>`;
 
     const commentHeaderElement = commentElement.querySelector("p");
     commentHeaderElement.style.display = "flex";
