@@ -3,17 +3,25 @@ extends layout
 block content
   style.
     main > img {
-        width: 20%;
+      width: 20%;
     }
 
     #spinning-donut {
-        float: left;
-        margin-top: 0px;
-        margin-bottom: 0px;
+      float: left;
+      margin-top: 0px;
+      margin-bottom: 0px;
     }
 
-    #shop-photo {
-        float: right;
+    @media not (max-width: 480px) {
+      #shop-photo {
+          float: right;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #shop-photo {
+        width: 80%;
+      }
     }
   script(src="javascripts/donut.js")
 

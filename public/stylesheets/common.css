@@ -102,3 +102,20 @@ footer > p {
 #error-wrapper > p {
     color: black;
 }
+
+/* MOBILE NONSENSE */
+@media (max-width: 480px) {
+    /* https://www.w3schools.com/css/css3_flexbox_responsive.asp */
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav > a {
+        font-size: 1.4em;
+        flex: 40%;
+    }
+
+    img {
+        float: none;
+    }
+}
