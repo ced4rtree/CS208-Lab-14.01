@@ -143,7 +143,7 @@ const months = [
 function createCommentElement(name, comment, timestamp) {
     const date = new Date(timestamp);
     const minutes = date.getMinutes() < 10 ? `0${date.getMinutes()}` : `${date.getMinutes()}`;
-    const ampm = date.getHours() > 12 ? 'AM' : 'PM';
+    const ampm = date.getHours() > 12 ? 'PM' : 'AM';
     let formattedDate = `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()} ${date.getHours() % 12}:${minutes}${ampm}`
 
     const body = document.querySelector("#content-wrapper");
