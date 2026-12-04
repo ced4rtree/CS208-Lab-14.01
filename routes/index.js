@@ -23,9 +23,10 @@ router.get('/comments', function(req, res, next) {
 
 /* POST comment creation */
 router.post('/post-comment', function(req, res, next) {
-    const { name, message } = req.body;
+    let { name, message, timestamp } = req.body;
+    timestamp = parseInt(timestamp);
     try {
-        req.db.query('INSERT INTO comments (name, comment) VALUES (?, ?);', [name, message], (err, results) => {
+        req.db.query('INSERT INTO comments (name, comment, timestamp) VALUES (?, ?, ?);', [name, message, timestamp], (err, results) => {
             if (err) {
                 return res.status(500).send(err);
             }
@@ -42,7 +43,7 @@ router.post('/fetch-comment', function(req, res, next) {
     let { index } = req.body;
     try {
         index = parseInt(index);
-        req.db.query('SELECT name, comment FROM comments LIMIT 1 OFFSET ?;', [index], (err, results) => {
+        req.db.query('SELECT name, comment FROM comments ORDER BY timestamp ASC LIMIT 1 OFFSET ?;', [index], (err, results) => {
             if (err) {
                 return res.status(500).send(err);
             }
