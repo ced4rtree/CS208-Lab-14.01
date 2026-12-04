@@ -30,24 +30,35 @@ function enableFormSubmission() {
                 return;
             }
 
-            const body = document.querySelector("main");
-            const errorWrapper = document.createElement("div");
-            errorWrapper.id = "error-wrapper";
+            let userMsg = undefined;
             if (err.error) {
-                errorWrapper.innerHTML = `<p>${err.error}</p>`;
+                userMsg = `${err.error}`;
             } else {
-                errorWrapper.innerHTML = "<p>There was an error processing your comment</p>";
+                userMsg = "There was an error processing your comment";
             }
-            console.log(`Form submission error: ${JSON.stringify(err)}`)
-
-            // don't want a bunch of errors piling up, but rather for one error
-            // to replace another
-            if (body.firstElementChild.id === errorWrapper.id) {
-                body.firstElementChild.remove();
-            }
-            body.prepend(errorWrapper);
+            showError(userMsg, JSON.stringify(err));
+        }).catch(err => {
+            showError("Oops! there was an issue posting your comment. Please try again later.", JSON.stringify(err));
         });
     });
+}
+
+// userMsg is displayed in the UI, should be simple & user-friendly. consoleMsg
+// is displayed in the console and should be filled with more information so
+// that you can debug the problem easier
+function showError(userMsg, consoleMsg) {
+    const body = document.querySelector("main");
+    const errorWrapper = document.createElement("div");
+    errorWrapper.id = "error-wrapper";
+    errorWrapper.innerHTML = `<p>${userMsg}</p>`;
+    console.log(`Form submission error: ${consoleMsg}`)
+
+    // don't want a bunch of errors piling up, but rather for one error
+    // to replace another
+    if (body.firstElementChild.id === errorWrapper.id) {
+        body.firstElementChild.remove();
+    }
+    body.prepend(errorWrapper);
 }
 
 const COMMENTS_PER_FETCH = 10;
