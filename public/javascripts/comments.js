@@ -1,5 +1,5 @@
 addEventListener("DOMContentLoaded", enableFormSubmission);
-addEventListener("DOMContentLoaded", showComments)
+addEventListener("DOMContentLoaded", showComments);
 
 function enableFormSubmission() {
     const submitBtn = document.querySelector('#submit-btn');
@@ -43,16 +43,54 @@ function enableFormSubmission() {
     });
 }
 
+const COMMENTS_PER_FETCH = 10;
+let numberOfComments = 0;
+let outOfComments = false;
+
 async function showComments() {
-    let index = 0;
-    let numberOfComments = 0;
-    while (numberOfComments < 10) {
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring
+    ({ numberOfComments, outOfComments } = await fetchComments(0, COMMENTS_PER_FETCH));
+    const body = document.querySelector("#content-wrapper");
+
+    if (numberOfComments === 0) {
+        const noCommentElement = document.createElement("div");
+        noCommentElement.innerHTML = `
+          <img style='max-width: 40%;' src='/media/donut.png' alt='spinning image of a donut'>
+          <p>Oh no! There's no comments here! Maybe you could add one?</p>
+        `;
+        noCommentElement.style.display = "flex";
+        noCommentElement.style.flexDirection = "column";
+        noCommentElement.style.alignItems = "center";
+        body.appendChild(noCommentElement);
+    }
+
+    // pagination implementation
+    const loadBtn = document.createElement("button");
+    loadBtn.innerHTML = "Load More";
+    loadBtn.addEventListener("click", async () => {
+        ({ numberOfComments, outOfComments } = await fetchComments(numberOfComments, COMMENTS_PER_FETCH));
+        loadBtn.remove();
+        if (!outOfComments) {
+            body.appendChild(loadBtn);
+        }
+    });
+    if (!outOfComments) {
+        body.appendChild(loadBtn);
+    }
+}
+
+async function fetchComments(startingIndex, numberOfFetches) {
+    let numberOfComments = startingIndex;
+    let outOfComments = false;
+
+    while (numberOfComments < startingIndex + numberOfFetches) {
         let res = await fetch('/fetch-comment', {
             method: 'POST',
-            body: new URLSearchParams({ index: index })
+            body: new URLSearchParams({ index: numberOfComments })
         });
 
         if (res.status === 404) {
+            outOfComments = true;
             break;
         }
 
@@ -64,34 +102,16 @@ async function showComments() {
 
         createCommentElement(res.name, res.comment);
         numberOfComments++;
-        index++;
-
-        if (index >= 20) {
-            console.log("Exceeded 20 comment requests, aborting...");
-            break;
-        }
     }
 
-    if (numberOfComments === 0) {
-        const body = document.querySelector("#content-wrapper");
-        const noCommentElement = document.createElement("div");
-        noCommentElement.innerHTML = `
-          <script src='/javascripts/donut.js'></script>
-          <img style='max-width: 40%;' src='/media/donut.png' alt='spinning image of a donut'>
-          <p>Oh no! There's no comments here! Maybe you could add one?</p>
-        `;
-        noCommentElement.style.display = "flex";
-        noCommentElement.style.flexDirection = "column";
-        noCommentElement.style.alignItems = "center";
-        body.appendChild(noCommentElement);
-    }
+    return { numberOfComments: numberOfComments, outOfComments: outOfComments };
 }
 
 function createCommentElement(name, comment) {
-    const form = document.querySelector("#content-wrapper").firstElementChild;
+    const body = document.querySelector("#content-wrapper");
     const commentElement = document.createElement("div");
     commentElement.classList.add("comment");
     commentElement.innerHTML = `<p><b>${name}</b></p> <p>${comment}</p>`;
 
-    form.after(commentElement);
+    body.appendChild(commentElement);
 }
