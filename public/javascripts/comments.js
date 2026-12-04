@@ -38,7 +38,7 @@ function enableFormSubmission() {
             }
             showError(userMsg, JSON.stringify(err));
         }).catch(err => {
-            showError("Oops! there was an issue posting your comment. Please try again later.", JSON.stringify(err));
+            showError("Oops! There was an issue posting your comment. Please try again later.", JSON.stringify(err));
         });
     });
 }
