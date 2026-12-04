@@ -23,8 +23,8 @@ router.get('/comments', function(req, res, next) {
 
 /* POST comment creation */
 router.post('/post-comment', function(req, res, next) {
-    let { name, message, timestamp } = req.body;
-    timestamp = parseInt(timestamp);
+    let { name, message } = req.body;
+    timestamp = Date.now();
 
     if (!name.trim()) {
         return res.status(400).send({ error: "Name must not be purely whitespace." });

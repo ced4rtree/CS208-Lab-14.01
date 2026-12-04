@@ -16,7 +16,6 @@ function enableFormSubmission() {
             body: new URLSearchParams({
                 name: name ? name : "anonymous",
                 message: message,
-                timestamp: Date.now()
             })
         }).then(res => {
             if (!res.ok) {
