@@ -105,6 +105,10 @@ footer > p {
 
 /* MOBILE NONSENSE */
 @media (max-width: 480px) {
+    main {
+        min-width: 90%;
+    }
+
     /* https://www.w3schools.com/css/css3_flexbox_responsive.asp */
     nav {
         flex-wrap: wrap;
