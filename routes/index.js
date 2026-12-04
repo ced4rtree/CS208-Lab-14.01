@@ -25,6 +25,10 @@ router.get('/comments', function(req, res, next) {
 router.post('/post-comment', function(req, res, next) {
     let { name, message, timestamp } = req.body;
     timestamp = parseInt(timestamp);
+
+    if (!name.trim()) {
+        return res.status(400).send({ error: "Name must not be purely whitespace." });
+    }
     try {
         req.db.query('INSERT INTO comments (name, comment, timestamp) VALUES (?, ?, ?);', [name, message, timestamp], (err, results) => {
             if (err) {
