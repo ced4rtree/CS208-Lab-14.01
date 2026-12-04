@@ -153,7 +153,7 @@ function createCommentElement(name, comment, timestamp) {
 
     const commentHeaderElement = commentElement.querySelector("p");
     commentHeaderElement.style.display = "flex";
-    commentHeaderElement.style.justifyContent = "space-around";
+    commentHeaderElement.style.justifyContent = "space-between";
     commentHeaderElement.firstElementChild.style.marginRight = '20px';
 
     body.appendChild(commentElement);
