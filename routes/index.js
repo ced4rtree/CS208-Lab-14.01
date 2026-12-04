@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+const sanitizeHtml = require('sanitize-html');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
@@ -27,8 +28,24 @@ router.post('/post-comment', function(req, res, next) {
     timestamp = Date.now();
 
     if (!name.trim()) {
-        return res.status(400).send({ error: "Name must not be purely whitespace." });
+        return res.status(400).send({ error: "Name must not be purely whitespace" });
     }
+
+    if (!message.trim()) {
+        return res.status(400).send({ error: "Message cannot be empty" })
+    }
+
+    if (name.length > 255) {
+        return res.status(400).send({ error: "Name cannot exceed 255 characters" });
+    }
+
+    if (message.length > 2048) {
+        return res.status(400).send({ error: "Message cannot exceed 2048 characters" });
+    }
+
+    name = sanitizeHtml(name, { allowedTags: [] });
+    message = sanitizeHtml(message, { allowedTags: [] });
+
     try {
         req.db.query('INSERT INTO comments (name, comment, timestamp) VALUES (?, ?, ?);', [name, message, timestamp], (err, results) => {
             if (err) {
