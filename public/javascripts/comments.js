@@ -1,4 +1,5 @@
 addEventListener("DOMContentLoaded", enableFormSubmission);
+addEventListener("DOMContentLoaded", showComments)
 
 function enableFormSubmission() {
     const submitBtn = document.querySelector('#submit-btn');
@@ -39,4 +40,57 @@ function enableFormSubmission() {
             body.prepend(errorWrapper);
         });
     });
+}
+
+async function showComments() {
+    let index = 0;
+    let numberOfComments = 0;
+    while (numberOfComments < 10) {
+        let res = await fetch('/fetch-comment', {
+            method: 'POST',
+            body: new URLSearchParams({ index: index })
+        });
+
+        if (res.status === 404) {
+            break;
+        }
+
+        if (!res.ok) {
+            console.log(`Comment fetching error: ${await res.json()}`);
+        }
+
+        res = await res.json();
+
+        createCommentElement(res.name, res.comment);
+        numberOfComments++;
+        index++;
+
+        if (index >= 20) {
+            console.log("Exceeded 20 comment requests, aborting...");
+            break;
+        }
+    }
+
+    if (numberOfComments === 0) {
+        const body = document.querySelector("#content-wrapper");
+        const noCommentElement = document.createElement("div");
+        noCommentElement.innerHTML = `
+          <script src='/javascripts/donut.js'></script>
+          <img style='max-width: 40%;' src='/media/donut.png' alt='spinning image of a donut'>
+          <p>Oh no! There's no comments here! Maybe you could add one?</p>
+        `;
+        noCommentElement.style.display = "flex";
+        noCommentElement.style.flexDirection = "column";
+        noCommentElement.style.alignItems = "center";
+        body.appendChild(noCommentElement);
+    }
+}
+
+function createCommentElement(name, comment) {
+    const body = document.querySelector("#content-wrapper");
+    const commentElement = document.createElement("div");
+    commentElement.classList.add("comment");
+    commentElement.innerHTML = `<p><b>${name}</b></p> <p>${comment}</p>`;
+
+    body.appendChild(commentElement);
 }

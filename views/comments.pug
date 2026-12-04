@@ -2,17 +2,19 @@ extends layout
 
 block content
   style.
+    :root {
+      --comment-margin: 20px;
+    }
+
     form {
       display: flex;
       flex-direction: column;
-      //- justify-content: space-around;
       align-items: center;
       width: 100%;
     }
 
     form > * {
-      max-width: 1000px;
-      min-width: 50%;
+      width: 100%;
     }
 
     label, button {
@@ -23,15 +25,43 @@ block content
       background-color: var(--seasalt);
       border-radius: 5px;
       border-color: var(--saffron);
+      margin-bottom: var(--comment-margin);
+    }
+
+    #content-wrapper {
+      margin: auto;
+      margin-bottom: 30px;
+      padding: 0px;
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      max-width: 500px;
+      min-width: 50%;
+    }
+
+    .comment {
+      background-color: var(--seasalt);
+      color: black;
+      margin-bottom: var(--comment-margin);
+      padding: 5px;
+      border: 1px solid var(--saffron);
+      border-radius: 5px;
+      width: fit-content;
+      padding-right: 12px;
+    }
+
+    .comment > p {
+      margin: 0px;
     }
   script(src='/javascripts/comments.js')
 
   h1 Leave A Comment
-  form
-    label(for='name') Your Name (optional)
-    input(type='text' id='name' name='name' placeholder='John Doe')
+  div(id="content-wrapper")
+    form
+      label(for='name') Your Name (optional)
+      input(type='text' id='name' name='name' placeholder='John Doe')
 
-    label(for='message') Your Message
-    textarea(name='message' id='message' placeholder='I like donuts' required)
+      label(for='message') Your Message
+      textarea(name='message' id='message' placeholder='I like donuts' required)
 
-    button(type='submit' id='submit-btn') Submit
+      button(type='submit' id='submit-btn') Submit

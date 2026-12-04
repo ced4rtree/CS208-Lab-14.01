@@ -37,4 +37,25 @@ router.post('/post-comment', function(req, res, next) {
     }
 })
 
+/* POST comment fetching */
+router.post('/fetch-comment', function(req, res, next) {
+    let { index } = req.body;
+    try {
+        index = parseInt(index);
+        req.db.query('SELECT name, comment FROM comments LIMIT 1 OFFSET ?;', [index], (err, results) => {
+            if (err) {
+                return res.status(500).send(err);
+            }
+
+            if (results.length > 0) {
+                return res.status(200).send(results[0]);
+            } else {
+                return res.status(404).send();
+            }
+        });
+    } catch (err) {
+        return res.status(500).send(err);
+    }
+})
+
 module.exports = router;
